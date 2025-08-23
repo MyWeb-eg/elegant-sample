@@ -370,9 +370,90 @@ h1, h2, h3 {
     text-align: justify;
 }
 
-/* Responsive */
+/* Responsive Styles for Mobile */
 @media (max-width: 768px) {
+    /* Header adjustments */
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 15px;
+        height: auto;
+    }
+    .header.scrolled {
+        height: auto;
+    }
+    .header-img {
+        margin-bottom: 10px;
+    }
+    .header-items {
+        text-align: center;
+    }
+    .header-items a {
+        padding: 8px 5px;
+        font-size: 0.95em;
+    }
+
+    /* Introduction Section adjustments */
+    .intro-main {
+        margin: 0 15px 30px;
+        padding-top: 180px; /* Increased padding to avoid overlap with taller header */
+        min-height: auto;
+        padding-bottom: 40px;
+    }
+
+    .intro-text h1 {
+        font-size: 2.5em;
+    }
+    .intro-text h5 {
+        font-size: 1.3em;
+    }
+    .intro-text p {
+        font-size: 1em;
+    }
+    .intro-img img {
+        width: 150px;
+        height: 150px;
+    }
+
+    /* Buttons */
+    .intro-buttons {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+    .button {
+        width: 80%;
+        max-width: 300px;
+    }
+
+    /* General Section adjustments */
+    .section {
+        padding: 60px 15px;
+    }
+    .section-title {
+        font-size: 2.2em;
+        margin-bottom: 50px;
+    }
+
+    /* Grid layouts */
     .experience-grid, .education-grid {
         grid-template-columns: 1fr;
+    }
+    
+    /* Contact Section */
+    .contact-info-grid {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    /* Modal */
+    .modal-content {
+        padding: 25px;
+    }
+    .modal-content h3 {
+        font-size: 1.5em;
+    }
+    .modal-content p {
+        font-size: 1em;
     }
 }
