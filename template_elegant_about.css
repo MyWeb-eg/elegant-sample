@@ -121,7 +121,7 @@ h1, h2, h3 {
     color: #4a004a;
     font-size: 1.15em;
     line-height: 1.8;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
 
 /* Buttons */
@@ -198,59 +198,6 @@ h1, h2, h3 {
     border-radius: 2px;
 }
 
-/* Experience & Education Grids */
-.experience-grid, .education-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 35px;
-}
-
-.experience-card, .education-card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.experience-card:hover, .education-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-}
-
-.card-img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-}
-
-.card-content {
-    padding: 30px;
-    text-align: left;
-}
-
-.card-content h3 {
-    font-size: 1.5em;
-    margin-bottom: 0.6em;
-}
-
-.company-name, .institution-name {
-    font-size: 1.05em;
-    color: #777;
-    margin-bottom: 1.2em;
-    font-weight: 500;
-}
-
-.card-description {
-    font-size: 1em;
-    color: #555;
-}
-
-.section-buttons {
-    margin-top: 50px;
-}
-
 /* Contact Section */
 .contact-section {
     background-color: #f2e6f5;
@@ -305,72 +252,7 @@ h1, h2, h3 {
     transform: translateY(-3px);
 }
 
-/* Modal Styles */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1001;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.8);
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(8px);
-}
-
-.modal-content {
-    background-color: #fefefe;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    max-width: 650px;
-    width: 90%;
-    text-align: center;
-    position: relative;
-    animation: fadeInModal 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-@keyframes fadeInModal {
-    from { opacity: 0; transform: scale(0.85) translateY(20px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.close-button {
-    color: #888;
-    position: absolute;
-    top: 15px;
-    right: 25px;
-    font-size: 35px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.close-button:hover {
-    color: #4a004a;
-    transform: rotate(90deg);
-}
-
-.modal-img {
-    max-width: 180px;
-    border-radius: 10px;
-    margin: 0 auto 25px;
-    display: block;
-}
-
-.modal-content h3 {
-    font-size: 2em;
-    margin-bottom: 12px;
-}
-
-.modal-content p {
-    color: #666;
-    font-size: 1.15em;
-    text-align: justify;
-}
-
-/* NEW: Timeline Styles from About Page */
+/* Timeline Styles */
 .timeline-section {
     padding: 80px 20px;
     max-width: 1000px;
@@ -378,7 +260,7 @@ h1, h2, h3 {
     background-color: #ffffff;
     border-radius: 15px;
     box-shadow: 0 5px 25px rgba(0,0,0,0.1);
-    text-align: center; /* This was the missing style */
+    text-align: center;
 }
 
 .timeline {
@@ -444,13 +326,85 @@ h1, h2, h3 {
     background-color: #f7f7f7;
     border-radius: 8px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left; /* Keep text aligned left for readability */
 }
 
-/* Responsive */
+.timeline-container.left .timeline-content {
+    text-align: right; /* Re-align for the left containers */
+}
+
+
+/* Responsive Styles for Mobile */
 @media (max-width: 768px) {
-    .experience-grid, .education-grid {
-        grid-template-columns: 1fr;
+    /* Header adjustments */
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 15px;
+        height: auto;
     }
+    .header.scrolled {
+        height: auto;
+    }
+    .header-img {
+        margin-bottom: 10px;
+    }
+    .header-items {
+        text-align: center;
+    }
+    .header-items a {
+        padding: 8px 5px;
+        font-size: 0.95em;
+    }
+
+    /* Introduction Section adjustments */
+    .intro-main {
+        margin: 0 15px 30px;
+        padding-top: 180px;
+        min-height: auto;
+        padding-bottom: 40px;
+    }
+    .intro-text h1 {
+        font-size: 2.5em;
+    }
+    .intro-text h5 {
+        font-size: 1.3em;
+    }
+    .intro-text p {
+        font-size: 1em;
+    }
+    .intro-img img {
+        width: 150px;
+        height: 150px;
+    }
+
+    /* Buttons */
+    .intro-buttons {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+    .button {
+        width: 80%;
+        max-width: 300px;
+    }
+
+    /* General Section adjustments */
+    .section {
+        padding: 60px 15px;
+    }
+    .section-title {
+        font-size: 2.2em;
+        margin-bottom: 50px;
+    }
+    
+    /* Contact Section */
+    .contact-info-grid {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    /* Timeline adjustments */
     .timeline::before {
         left: 20px;
     }
@@ -458,12 +412,15 @@ h1, h2, h3 {
         width: 100%;
         padding-left: 70px;
         padding-right: 25px;
-        text-align: left;
     }
     .timeline-container.left, .timeline-container.right {
         left: 0;
+        text-align: left;
     }
     .timeline-container.left::after, .timeline-container.right::after {
         left: 15px;
+    }
+    .timeline-content, .timeline-container.left .timeline-content {
+        text-align: left;
     }
 }
